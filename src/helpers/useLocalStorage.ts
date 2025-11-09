@@ -1,8 +1,15 @@
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 
+type OptionsType = {
+    tabSync: boolean
+}
+
 export const useLocalStorage = <ValueType>(
     key: string,
-    initialValue: ValueType
+    initialValue: ValueType,
+    options: OptionsType = {
+        tabSync: false
+    }
 ): [ValueType, Dispatch<SetStateAction<ValueType>>] => {
     const fromEventRef = useRef(false);
     const [value, setValue] = useState<ValueType>(() => {
@@ -30,7 +37,7 @@ export const useLocalStorage = <ValueType>(
 
     useEffect(() => {
         const handleStorage = (event) => {
-            if (key === event.key && event.oldValue !== event.newValue) {
+            if ((key === event.key) && (event.oldValue !== event.newValue) && options.tabSync) {
                 fromEventRef.current = true;
                 setValue(event.newValue);
             }

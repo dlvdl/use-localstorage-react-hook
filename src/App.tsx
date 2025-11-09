@@ -16,7 +16,7 @@ const generateRandomNumber = (multiplier = 10): number => {
 };
 
 function App() {
-    const [count, setCount] = useLocalStorage('randomValue', generateRandomNumber());
+    const [count, setCount] = useLocalStorage('randomValue', generateRandomNumber(), {tabSync: true});
 
     const onSubmitHandler = (e: SubmitEvent) => {
         e.preventDefault();
